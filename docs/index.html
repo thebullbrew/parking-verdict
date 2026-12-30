@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Parking Verdict — Rent the Spot or Keep It Private?</title>
+<meta name="description" content="Parking-space rental judge for homeowners and landlords: rent the driveway spot vs rent the garage vs keep it private, priced after fees, tax, insurance, hassle and your own use.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<style>
+:root{--bg:#131313;--surface:#1C1C1C;--text:#FAF7EE;--muted:#CFC9B8;--accent:#B49A5B;--iron:#3A3A3E;--line:#2E2E30}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-size:.72rem;text-align:center}
+h1{font-size:2.6rem;line-height:1.05;text-align:center;margin:.35em 0 .15em;color:var(--text);font-weight:700}
+.sub{text-align:center;color:var(--muted);font-style:italic;max-width:680px;margin:0 auto 8px}
+.rivets{text-align:center;color:var(--accent);letter-spacing:.6em;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);padding:20px;margin:16px 0}
+h2{font-size:1.25rem;margin:.1em 0 .6em;color:var(--text);border-bottom:2px solid var(--accent);padding-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:10px}
+input,select{width:100%;padding:10px;margin-top:4px;background:#101010;border:1px solid var(--iron);color:var(--text);font-size:1rem;font-family:inherit}
+button{background:var(--text);color:#131313;border:1px solid var(--accent);padding:11px 16px;font-family:inherit;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+button.ghost{background:transparent;color:var(--text)}
+.hero{text-align:center;padding:28px 20px}
+.seal{display:inline-block;border:3px double var(--accent);color:var(--accent);padding:12px 22px;font-size:1.35rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.big{font-size:2.4rem;color:var(--accent);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.bar{height:18px;background:#101010;display:flex;overflow:hidden;margin:8px 0}.bar div{height:100%}
+.small{font-size:.86rem;color:var(--muted)} .row{display:flex;gap:8px;flex-wrap:wrap}
+.preset{font-size:.85rem;padding:8px 10px}
+</style></head>
+<body><div class="wrap">
+<div class="eyebrow">The Bull Brew · Daily Tool № 93</div>
+<h1>The Parking Verdict</h1>
+<p class="sub">That empty driveway bay and the garage you never park in are either an asset — or a stranger in your driveway. Price both honestly: rent collected, minus platform fees, tax, insurance, wear, your hassle hours, and the value of keeping it for yourself.</p>
+<div class="rivets">· · · · ·</div>
+
+<div class="card"><h2>Presets</h2><div class="row">
+<button class="preset" onclick="preset('college')">College-Town Driveway</button>
+<button class="preset" onclick="preset('city')">City Garage Bay</button>
+<button class="preset" onclick="preset('suburb')">Suburban Extra Bay</button>
+<button class="preset" onclick="preset('event')">Event-District Spot</button>
+</div></div>
+
+<div class="card"><h2>Your space &amp; horizon</h2><div class="grid">
+<label>Years you will offer it (hold)<input id="hold" type="number" value="5" step="1"></label>
+<label>Your time value ($ / hour)<input id="hourly" type="number" value="25"></label>
+<label>Marginal tax rate on rental income (%)<input id="tax" type="number" value="22"></label>
+<label>Discount rate for NPV (%)<input id="disc" type="number" value="5" step="0.5"></label>
+<label>Value of keeping it for yourself / guests ($ / mo)<input id="useValue" type="number" value="50"></label>
+<label>Expected incident cost — damage, disputes, towing ($ / yr)<input id="incident" type="number" value="75"></label>
+</div></div>
+
+<div class="card"><h2>Road A — Rent the driveway / outdoor spot</h2><div class="grid">
+<label>Spot rent ($ / mo)<input id="spotRent" type="number" value="150"></label>
+<label>Occupancy (%)<input id="spotOcc" type="number" value="85"></label>
+<label>Setup cost — striping, sign, lock, listing ($)<input id="spotSetup" type="number" value="60"></label>
+<label>Platform / payment fee (% of rent)<input id="spotFee" type="number" value="10"></label>
+<label>Extra insurance ($ / yr)<input id="spotIns" type="number" value="120"></label>
+<label>Wear &amp; upkeep ($ / yr)<input id="spotWear" type="number" value="80"></label>
+<label>Hassle (hours / mo)<input id="spotHours" type="number" value="0.5" step="0.25"></label>
+</div></div>
+
+<div class="card"><h2>Road B — Rent the garage</h2><div class="grid">
+<label>Garage rent ($ / mo)<input id="garRent" type="number" value="285"></label>
+<label>Occupancy (%)<input id="garOcc" type="number" value="90"></label>
+<label>Setup cost — cleanout, lock, lighting ($)<input id="garSetup" type="number" value="300"></label>
+<label>Platform / payment fee (% of rent)<input id="garFee" type="number" value="8"></label>
+<label>Extra insurance ($ / yr)<input id="garIns" type="number" value="240"></label>
+<label>Wear &amp; upkeep ($ / yr)<input id="garWear" type="number" value="150"></label>
+<label>Hassle (hours / mo)<input id="garHours" type="number" value="1" step="0.25"></label>
+</div></div>
+
+<div class="card hero"><div class="seal" id="seal">—</div>
+<p class="big" id="headline">—</p><p id="verdictText" class="small"></p>
+<div class="rivets">· · · · ·</div>
+<div class="grid" style="text-align:left">
+<div>Spot NPV over hold<br><span class="big" style="font-size:1.5rem" id="spotNpv">—</span></div>
+<div>Garage NPV over hold<br><span class="big" style="font-size:1.5rem" id="garNpv">—</span></div>
+<div>Break-even spot rent<br><span class="big" style="font-size:1.5rem" id="beRent">—</span></div>
+<div>Best road payback<br><span class="big" style="font-size:1.5rem" id="payback">—</span></div>
+</div></div>
+
+<div class="card"><h2>Money anatomy — per year</h2><div id="anatomy"></div>
+<div class="bar" id="bar"></div><p class="small">Gold = spot net · Pale ivory = garage net · Iron = keep private ($0 cash, full use retained). Rental nets already subtract the value of your own use — if a road cannot beat losing your own space, it does not win.</p></div>
+
+<div class="card"><h2>Itemised ledger</h2><div id="ledger"></div></div>
+
+<div class="card"><h2>Sensitivity — spot rent sweep (NPV over hold)</h2><div id="sens"></div></div>
+
+<div class="card"><h2>Save &amp; share</h2>
+<label>Case name<input id="caseName" type="text" placeholder="e.g. Driveway by the college"></label>
+<div class="row"><button onclick="saveCase()">Save case</button><button class="ghost" onclick="copySummary()">Copy summary</button></div>
+<div id="saved" class="small"></div></div>
+
+<div class="card"><h2>The method</h2><p class="small">Collected rent = rent × 12 × occupancy. From it subtract platform fees, insurance uplift, wear, your hassle hours at your own rate, expected incident cost, and the monthly value of keeping the space for yourself and guests. Tax is charged on the profit after deductible costs (fees, insurance, wear), not on gross rent. Each year's net is discounted to today; setup is paid up front. Keep Private is the $0 baseline — it wins whenever renting pays you less than your own space is worth to you. Check local zoning, HOA rules (many ban this outright — another reason for the no-HOA rule), lease and mortgage terms, and tell your insurer before the first car arrives.</p></div>
+<p class="small" style="text-align:center">Estimates only — not tax, legal or insurance advice. Verify local rules before renting a space.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v};
+const fmt=v=>{const s=v<0?"-$":"$";return s+Math.abs(Math.round(v)).toLocaleString()};
+function road(rent,occ,fee,ins,wear,hours,setup){
+  const gross=rent*12*occ/100, fees=gross*fee/100;
+  const hassle=hours*12*n('hourly');
+  const deductible=fees+ins+wear;
+  const profitBeforeUse=gross-deductible-hassle-n('incident');
+  const tax=Math.max(0,gross-deductible)*n('tax')/100;
+  const useLoss=n('useValue')*12;
+  const annual=gross-fees-ins-wear-hassle-n('incident')-tax-useLoss;
+  const yrs=Math.max(1,n('hold')), d=n('disc')/100;
+  let npv=-setup; for(let y=1;y<=yrs;y++) npv+=annual/Math.pow(1+d,y);
+  const payback=annual>0? (setup/ (annual/12)) : Infinity;
+  return {gross,fees,ins,wear,hassle,tax,useLoss,annual,npv,payback,setup};
+}
+function calc(){
+  const spot=road(n('spotRent'),n('spotOcc'),n('spotFee'),n('spotIns'),n('spotWear'),n('spotHours'),n('spotSetup'));
+  const gar=road(n('garRent'),n('garOcc'),n('garFee'),n('garIns'),n('garWear'),n('garHours'),n('garSetup'));
+  const best=Math.max(spot.npv,gar.npv,0);
+  let seal,head,text;
+  if(best===0){seal="KEEP IT PRIVATE";head="Your space is worth more than their rent.";text="Neither road clears its own costs once your use, hassle, tax and insurance are priced in. Keep the bay for you and your guests.";}
+  else if(Math.abs(spot.npv-gar.npv)<500 && spot.npv>0 && gar.npv>0){seal="CLOSE CALL";head="Both roads pay — pick the lower hassle.";text="Spot and garage land within $500 in present value. Take the one with fewer strangers, fewer hours, and the cleaner exit.";}
+  else if(spot.npv>=gar.npv){seal="RENT THE SPOT";head="The driveway pays for itself — and then some.";text="The outdoor spot is the winner: lower setup, lower insurance, and the garage stays yours.";}
+  else {seal="RENT THE GARAGE";head="The garage is the earner. The driveway stays yours.";text="Garage rent clears every honest cost by the widest margin. Price the cleanout once, collect for years.";}
+  $('seal').textContent=seal; $('headline').textContent=head; $('verdictText').textContent=text;
+  $('spotNpv').textContent=fmt(spot.npv); $('garNpv').textContent=fmt(gar.npv);
+  // break-even spot rent: binary search NPV=0
+  let lo=0,hi=3000; for(let i=0;i<50;i++){const mid=(lo+hi)/2; const r=road(mid,n('spotOcc'),n('spotFee'),n('spotIns'),n('spotWear'),n('spotHours'),n('spotSetup')); if(r.npv<0) lo=mid; else hi=mid;}
+  $('beRent').textContent=fmt((lo+hi)/2)+"/mo";
+  const bp = spot.npv>=gar.npv?spot:gar;
+  $('payback').textContent = bp.annual>0 ? (bp.payback<1?"under 1 mo":bp.payback.toFixed(1)+" mo") : "never";
+  $('anatomy').innerHTML=`<table><tr><th>Per year</th><th>Spot</th><th>Garage</th></tr>
+  <tr><td>Rent collected</td><td>${fmt(spot.gross)}</td><td>${fmt(gar.gross)}</td></tr>
+  <tr><td>Fees + insurance + wear</td><td>-${fmt(spot.fees+spot.ins+spot.wear)}</td><td>-${fmt(gar.fees+gar.ins+gar.wear)}</td></tr>
+  <tr><td>Hassle + incidents</td><td>-${fmt(spot.hassle+n('incident'))}</td><td>-${fmt(gar.hassle+n('incident'))}</td></tr>
+  <tr><td>Tax on profit</td><td>-${fmt(spot.tax)}</td><td>-${fmt(gar.tax)}</td></tr>
+  <tr><td>Your own use given up</td><td>-${fmt(spot.useLoss)}</td><td>-${fmt(gar.useLoss)}</td></tr>
+  <tr><td><b>Net per year</b></td><td><b>${fmt(spot.annual)}</b></td><td><b>${fmt(gar.annual)}</b></td></tr></table>`;
+  const tot=Math.max(spot.annual,gar.annual,1);
+  $('bar').innerHTML=`<div style="background:#B49A5B;width:${Math.max(0,spot.annual)/tot*50}%"></div><div style="background:#FAF7EE;width:${Math.max(0,gar.annual)/tot*50}%"></div>`;
+  $('ledger').innerHTML=`<p class="small">Spot: ${fmt(spot.npv)} NPV after ${fmt(spot.setup)} setup · Garage: ${fmt(gar.npv)} NPV after ${fmt(gar.setup)} setup · Keep Private: $0 cash, full use retained. Break-even spot rent ${fmt((lo+hi)/2)}/mo at ${n('spotOcc')}% occupancy.</p>`;
+  let rows="<table><tr><th>Spot rent / mo</th><th>Spot NPV</th><th>Verdict at that rent</th></tr>";
+  [50,100,150,200,250,300,350].forEach(r=>{const x=road(r,n('spotOcc'),n('spotFee'),n('spotIns'),n('spotWear'),n('spotHours'),n('spotSetup')); rows+=`<tr><td>${fmt(r)}</td><td>${fmt(x.npv)}</td><td>${x.npv>500?"RENT IT":x.npv<-500?"KEEP PRIVATE":"CLOSE CALL"}</td></tr>`});
+  $('sens').innerHTML=rows+"</table>";
+  return {seal,spot,gar,be:(lo+hi)/2};
+}
+const PRESETS={
+ college:{hold:5,hourly:25,tax:22,disc:5,useValue:40,incident:75,spotRent:175,spotOcc:90,spotSetup:60,spotFee:10,spotIns:120,spotWear:80,spotHours:0.5,garRent:250,garOcc:85,garSetup:300,garFee:8,garIns:240,garWear:150,garHours:1},
+ city:{hold:5,hourly:35,tax:24,disc:5,useValue:120,incident:120,spotRent:325,spotOcc:92,spotSetup:100,spotFee:12,spotIns:200,spotWear:120,spotHours:0.75,garRent:450,garOcc:92,garSetup:400,garFee:10,garIns:300,garWear:200,garHours:1},
+ suburb:{hold:5,hourly:25,tax:22,disc:5,useValue:30,incident:50,spotRent:110,spotOcc:75,spotSetup:40,spotFee:10,spotIns:100,spotWear:60,spotHours:0.25,garRent:200,garOcc:80,garSetup:250,garFee:8,garIns:200,garWear:120,garHours:0.75},
+ event:{hold:3,hourly:30,tax:22,disc:5,useValue:60,incident:150,spotRent:400,spotOcc:45,spotSetup:80,spotFee:15,spotIns:180,spotWear:150,spotHours:1.5,garRent:350,garOcc:70,garSetup:300,garFee:10,garIns:260,garWear:180,garHours:1}
+};
+function preset(k){const p=PRESETS[k]; Object.keys(p).forEach(id=>{if($(id))$(id).value=p[id]}); calc();}
+function saveCase(){const name=$('caseName').value||'Untitled case'; const r=calc(); const cases=JSON.parse(localStorage.getItem('parkingVerdict')||'[]'); cases.push({name,seal:r.seal,spotNpv:Math.round(r.spot.npv),garNpv:Math.round(r.gar.npv),date:new Date().toISOString().slice(0,10)}); localStorage.setItem('parkingVerdict',JSON.stringify(cases)); renderSaved();}
+function renderSaved(){const cases=JSON.parse(localStorage.getItem('parkingVerdict')||'[]'); $('saved').innerHTML=cases.map(c=>`${c.date} — ${c.name}: ${c.seal} (spot ${fmt(c.spotNpv)}, garage ${fmt(c.garNpv)})`).join('<br>');}
+function copySummary(){const r=calc(); const t=`The Parking Verdict — ${r.seal}\nSpot NPV: ${fmt(r.spot.npv)} over ${n('hold')} yrs at ${fmt(n('spotRent'))}/mo\nGarage NPV: ${fmt(r.gar.npv)} at ${fmt(n('garRent'))}/mo\nBreak-even spot rent: ${fmt(r.be)}/mo\nKeep Private baseline: $0, full use retained.`; navigator.clipboard&&navigator.clipboard.writeText(t); alert('Summary copied.');}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));
+calc(); renderSaved();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script></body></html>
